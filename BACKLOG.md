@@ -55,6 +55,7 @@ Contraintes :
 | **P3-T1** | Worker commentaires : API D1/Turnstile, migrations, tests, workflow de déploiement. | P3 | Code prêt (revue OK) | Développeur backend | `GET`/`POST`/`DELETE`, CORS, validation, Turnstile, rate limit, cron de purge RGPD, tests `node --test` 20/20, aucun secret. |
 | **P3-T2** | Frontend commentaires : formulaire anonyme, liste, Turnstile, CSP, pages article + `/livre-d-or/`. | P3 | Code prêt (revue OK) | Développeur frontend + Artiste | Pseudo + message, publication immédiate, fallback si API non configurée, a11y, aucun `innerHTML` visiteur, Turnstile compact. |
 | **P3-T3** | Mise en service Cloudflare : D1 UE, Turnstile, secrets, variables GitHub, déploiement Worker. | P3 | Fait (test navigateur OK) | PO + propriétaire | Worker déployé, D1 migrée, secrets et variables définis, formulaire en ligne, publication testée. |
+| **P3-T4** | **Back-office commentaires** : tableau de gestion depuis la vue `/admin/` (lister, filtrer par page/état, rechercher, éditer pseudo et message, masquer/afficher, supprimer avec confirmation), protégé par `ADMIN_TOKEN` ; specs détaillées dans [`docs/admin-commentaires.md`](docs/admin-commentaires.md). | P3 | Specs prêtes (rev. 1) — à implémenter après validation propriétaire | Frostmourne (PO) + Thrall (Dev) + Jaina (Artiste) | Specs validées par le propriétaire ; tableau accessible depuis `/admin/` ; endpoints admin protégés et limités en débit ; édition et masquage effectifs ; aucune exposition publique ni fuite de secret ; build OK. |
 | **P2-T1** | Compteur GoatCounter réel, remplaçant le `1337` factice ; script global site-wide. | P2 | Fait (compteur actif) | Développeur + Artiste | Site `skyblog-cointroh` activé, `count.js` global, widget accueil, cache 4 h documenté. |
 | **P4-T1** | Page `/confidentialite/` + lien footer + règles de modération. | P4 | Code prêt — contact email à créer | Développeur + Artiste | Données commentaires, Cloudflare/D1, durées, droits, contact ; lien dans le footer. |
 | **P4-T2** | Documentation : README, PLAN, guide Worker, GoatCounter, exceptions JS/réseau. | P4 | Fait (revue OK) | PO + Développeur | Docs alignées sur le comportement réel ; setup reproductible. |
@@ -85,6 +86,8 @@ Plus de code et de maintenance (D1, déploiement, rate limit, RGPD). À activer 
 - [ ] **Créer l'adresse email de contact** pour les demandes RGPD et la renseigner dans
       `src/config/site.ts` (`contactEmail`).
 - [ ] Décider si les **URLs externes** de GIF sont autorisées dans la galerie (upload seul pour l'instant).
+- [ ] **P3-T4 — marquage des messages édités** : afficher ou non une mention publique « modifié par le webmaster » (défaut proposé : remplacement silencieux).
+- [ ] **P3-T4 — conservation des commentaires masqués** : garder jusqu'à suppression manuelle (défaut proposé) ou purge automatique après 90 jours.
 
 ## 5. Journal des itérations
 
@@ -107,6 +110,7 @@ Plus de code et de maintenance (D1, déploiement, rate limit, RGPD). À activer 
 | 10/12/2026 | Retours du propriétaire appliqués : marque « L'antre », tagline et intro remplacées, profil « Cointreau », menu masqué (composant conservé, import commenté), contrôle de pause du marquee retiré, teaser du livre d'or réduit à un lien, webring et badges retirés de l'accueil, billets de démonstration supprimés. Diagnostic compteur : GoatCounter est bloqué par les listes anti-traceurs (EasyPrivacy) — aide ajoutée dans le widget et documentée. |
 | 10/12/2026 | Compteur « Visiteurs » refondu par l'équipe (Frostmourne/Thrall/Jaina) : compteur « nu » (plus aucun libellé ni note sous les chiffres), repli statique `001337` non actualisé quand GoatCounter est bloqué (bloqueur de pub, hors-ligne, JS désactivé) sans message visible, habillage rétro 2000 Frutiger Aero (verre glossy, dégradés aqua/vert, reflets, bulles). Spec, contrat DOM et revue PO dans `docs/compteur-frutiger-aero.md`. |
 | 10/12/2026 | **Renommage de l'équipe** : Arthas devient lead/orchestrateur, l'agent PO Arthas devient **Frostmourne** (product owner, bras droit d'Arthas) ; Thrall et Jaina inchangés. L'historique ci-dessus est conservé tel quel. |
+| 10/12/2026 | **Besoin propriétaire** : tableau de gestion des commentaires depuis la vue `/admin/` (vérifier, éditer, masquer, supprimer). Ligne de backlog **P3-T4** ajoutée ; specs confiées à **Frostmourne** (PO) → `docs/admin-commentaires.md` (rev. 1 : page dédiée `/admin/commentaires/`, jeton en sessionStorage 30 min glissante, endpoints admin `GET /admin/comments`, `GET /admin/comments/pages`, `PATCH /admin/comments/:id`, migration `0002`). |
 
 ## 6. Règles de travail
 
