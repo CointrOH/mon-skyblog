@@ -1,18 +1,20 @@
 # BACKLOG — Mon Skyblog
 
 > Document vivant de pilotage. La source de vérité du contenu reste le dépôt Git.
-> Dernière mise à jour : **25/11/2026** — décisions de cadrage validées par le propriétaire.
+> Dernière mise à jour : **10/12/2026** — décisions de cadrage et renommage de l'équipe validés par le propriétaire.
 
 ## Équipe
 
 | Nom | Fonction |
 |---|---|
-| **Arthas** | **(Product Owner / orchestrateur)** — cadrage, priorisation, specs, délégation, revue de code et de rendu, tenue du BACKLOG. |
+| **Arthas** | **(Lead / orchestrateur — agent racine)** — orchestration des chantiers, priorisation globale, délégation aux agents, arbitrage et revue finale. |
+| **Frostmourne** | **(Product Owner / bras droit d'Arthas)** — cadrage produit, specs, revue de code et de rendu, tenue du BACKLOG. |
 | **Thrall** | **(Développeur)** — fonctionnel Astro/Worker/D1, CI, sécurité, tests, documentation technique. |
 | **Jaina** | **(Artiste / Dev Front)** — direction artistique rétro, CSS/UX, accessibilité, performance, cohérence visuelle. |
 
-Les noms ci-dessus sont utilisés dans les specs, les délégations et les comptes rendus. Le PO ne
-code pas : Thrall et Jaina implémentent, Arthas relit et valide.
+Les noms ci-dessus sont utilisés dans les specs, les délégations et les comptes rendus. Frostmourne
+(PO) ne code pas : il spécifie, relit et valide ; Arthas (lead) orchestre, arbitre et valide ;
+Thrall et Jaina implémentent.
 
 ## 1. Vision et contraintes
 
@@ -103,7 +105,8 @@ Plus de code et de maintenance (D1, déploiement, rate limit, RGPD). À activer 
 | 25/11/2026 | Galerie épurée à la demande du propriétaire : GIF seuls, sans titre/description/texte/bordure, sans contrôle pause/stop ni JavaScript. Non-conformité WCAG 2.2.2 assumée et documentée. |
 | 25/11/2026 | Équipe nommée : **Arthas** (Product Owner), **Thrall** (Développeur), **Jaina** (Artiste / Dev Front). |
 | 10/12/2026 | Retours du propriétaire appliqués : marque « L'antre », tagline et intro remplacées, profil « Cointreau », menu masqué (composant conservé, import commenté), contrôle de pause du marquee retiré, teaser du livre d'or réduit à un lien, webring et badges retirés de l'accueil, billets de démonstration supprimés. Diagnostic compteur : GoatCounter est bloqué par les listes anti-traceurs (EasyPrivacy) — aide ajoutée dans le widget et documentée. |
-| 10/12/2026 | Compteur « Visiteurs » refondu par l'équipe (Arthas/Thrall/Jaina) : compteur « nu » (plus aucun libellé ni note sous les chiffres), repli statique `001337` non actualisé quand GoatCounter est bloqué (bloqueur de pub, hors-ligne, JS désactivé) sans message visible, habillage rétro 2000 Frutiger Aero (verre glossy, dégradés aqua/vert, reflets, bulles). Spec, contrat DOM et revue PO dans `docs/compteur-frutiger-aero.md`. |
+| 10/12/2026 | Compteur « Visiteurs » refondu par l'équipe (Frostmourne/Thrall/Jaina) : compteur « nu » (plus aucun libellé ni note sous les chiffres), repli statique `001337` non actualisé quand GoatCounter est bloqué (bloqueur de pub, hors-ligne, JS désactivé) sans message visible, habillage rétro 2000 Frutiger Aero (verre glossy, dégradés aqua/vert, reflets, bulles). Spec, contrat DOM et revue PO dans `docs/compteur-frutiger-aero.md`. |
+| 10/12/2026 | **Renommage de l'équipe** : Arthas devient lead/orchestrateur, l'agent PO Arthas devient **Frostmourne** (product owner, bras droit d'Arthas) ; Thrall et Jaina inchangés. L'historique ci-dessus est conservé tel quel. |
 
 ## 6. Règles de travail
 

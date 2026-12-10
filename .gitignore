@@ -5,3 +5,6 @@ dist/
 .env*
 .DS_Store
 .dsh-plugins/
+.cache/
+.config/
+.pki/

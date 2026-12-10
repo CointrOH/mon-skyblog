@@ -118,7 +118,7 @@ Règles de contrat : aucun autre élément ni texte dans la section ; **interdit
 - Avec un bloqueur, GoatCounter ne compte pas non plus la pageview : le 001337 n'est pas une mesure, c'est un affichage de repli assumé (spec propriétaire).
 - La mise en service documentée (README « Configuration du compteur ») reste valable ; ce chantier ne change ni l'endpoint ni le script `count.js`.
 
-## 8. Revue finale (PO — Arthas, 10/12/2026)
+## 8. Revue finale (PO — Frostmourne, ex-Arthas, 10/12/2026)
 
 > **Verdict : VALIDÉ** — aucun correctif bloquant demandé à l'Artiste (CSS) ni au Dev (composant).
 > Périmètre relu : `src/components/VisitCounter.astro`, `src/styles/skyblog.css` (section 9, responsive ≤ 380 px, `prefers-reduced-motion`, `forced-colors`), `dist/index.html` du build d'intégration, captures `shots-compteur/` (finales du root + `artiste-*.png`) et tests navigateur CDP indépendants du PO. Aucun fichier `src/**` modifié par la revue.
