@@ -1,13 +1,12 @@
-# Mon Skyblog
+# L'antre
 
 **En ligne : [https://cointroh.github.io/mon-skyblog/](https://cointroh.github.io/mon-skyblog/)** · **Dépôt : [CointrOH/mon-skyblog](https://github.com/CointrOH/mon-skyblog)**
 
 Journal rétro « Skyblog 1990-2000 » construit avec **Astro** et éditable via **Decap CMS**.
-Articles de démonstration, images de couverture et images dans le texte, galerie de GIF alimentée
-depuis l'administration, **commentaires anonymes** (pseudo + message, sans compte) via un **Worker
-Cloudflare + D1 + Turnstile**, compteur **GoatCounter**, page de confidentialité, thème accessible
-et volontairement daté (bannière, marquee, webring), rendu statique déployable sur GitHub Pages, et
-une administration auto-hébergée en `/admin/` (aucun CDN).
+Galerie de GIF alimentée depuis l'administration, **commentaires anonymes** (pseudo + message, sans
+compte) via un **Worker Cloudflare + D1 + Turnstile**, compteur **GoatCounter**, page de
+confidentialité, thème accessible et volontairement daté (bannière, marquee), rendu statique
+déployable sur GitHub Pages, et une administration auto-hébergée en `/admin/` (aucun CDN).
 
 ## Fonctionnalités
 
@@ -28,12 +27,15 @@ une administration auto-hébergée en `/admin/` (aucun CDN).
   configurées, le site affiche un placeholder « commentaires en cours d'activation » sans
   formulaire, script Turnstile ni requête.
 - **Compteur GoatCounter** réel (sans cookie) : site `skyblog-cointroh`, comptage sur toutes
-  les pages publiques, affichage sur l'accueil, total mis en cache 4 h.
+  les pages publiques, affichage sur l'accueil, total mis en cache 4 h. GoatCounter figure sur
+  les listes anti-traceurs (EasyPrivacy) : un bloqueur de publicité peut masquer le compteur, le
+  widget affiche alors une aide explicite.
 - **Page `/confidentialite/`** : données traitées, finalités et bases légales, sous-traitants,
   durées, droits RGPD, cookies.
 - **Thème rétro accessible** : polices 100 % système, motifs CSS, cadres biseautés, bannière
-  dégradée, marquee CSS **avec contrôle de pause** (WCAG 2.2.2), `prefers-reduced-motion`,
-  contrastes AA vérifiés, skip-link, focus visible, `lang` correct sur les passages anglais.
+  dégradée, marquee CSS **sans contrôle de pause pour le moment** (choix du propriétaire),
+  `prefers-reduced-motion`, contrastes AA vérifiés, skip-link, focus visible, `lang` correct sur
+  les passages anglais.
 - **JavaScript minimal et documenté** : script GoatCounter, scripts inline de la galerie, du
   compteur et des commentaires (uniquement si l'API est configurée) ; le contenu reste consultable
   sans JS (voir « Scripts et requêtes externes »).
@@ -114,21 +116,21 @@ public/
 src/
 ├── components/                # Composants présentationnels + commentaires
 │   ├── ArticleNav.astro       # Navigation précédent/suivant
-│   ├── Badges.astro           # Badges rétro + « under construction » SVG
+│   ├── Badges.astro           # Badges rétro (hors affichage pour le moment)
 │   ├── Banner.astro           # Bannière dégradée (titre non h1)
 │   ├── Comments.astro         # Commentaires anonymes : placeholder sans config, formulaire + Turnstile sinon
 │   ├── Footer.astro           # Pied de page (liens confidentialité, galerie…)
-│   ├── Guestbook.astro        # Teaser du livre d'or vers /livre-d-or/
-│   ├── Marquee.astro          # Bandeau défilant CSS + contrôle de pause
-│   ├── Nav.astro              # Navigation principale
+│   ├── Guestbook.astro        # Lien « Voir le livre d'or » vers /livre-d-or/
+│   ├── Marquee.astro          # Bandeau défilant CSS (sans contrôle de pause)
+│   ├── Nav.astro              # Navigation principale (masquée pour le moment, import commenté)
 │   ├── PostCard.astro         # Carte d'article (liste d'accueil)
-│   ├── VisitCounter.astro     # Compteur GoatCounter (repli si non configuré)
-│   └── Webring.astro          # Webring (liens externes rel="noopener noreferrer")
+│   ├── VisitCounter.astro     # Compteur GoatCounter (repli + aide si bloqué)
+│   └── Webring.astro          # Webring (hors affichage pour le moment)
 ├── config/
 │   └── site.ts                # Configuration publique : GoatCounter, contact RGPD, API commentaires
 ├── content/
 │   ├── config.ts              # Schémas Zod des collections « blog » et « gallery » (legacy)
-│   ├── blog/                  # Articles Markdown (dont test.md)
+│   ├── blog/                  # Articles Markdown (vide : premier billet à écrire)
 │   └── gallery/               # Entrées de la galerie, créées via /admin/
 ├── layouts/
 │   └── BaseLayout.astro       # Gabarit HTML5 commun (+ meta CSP, script de comptage global)
@@ -231,9 +233,9 @@ bas.
 - **Polices 100 % système** : `"Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive` (titres),
   `Georgia, "Times New Roman", serif` (corps), `"Courier New", monospace` (compteurs, méta).
   Aucun `@import`, aucun `@font-face`, aucun CDN.
-- **Marquee CSS** avec **contrôle de pause visible et clavier** (case à cocher + label, CSS pur) :
-  conforme WCAG 2.2.2 ; `prefers-reduced-motion` fige toutes les animations et masque le contrôle
-  devenu inutile. L'étoile clignotante initialement prévue a été rendue statique.
+- **Marquee CSS** : le contrôle de pause a été retiré à la demande du propriétaire (comme pour les
+  GIF de la galerie, la non-conformité WCAG 2.2.2 est assumée). `prefers-reduced-motion` fige
+  toutes les animations, et l'étoile clignotante initialement prévue a été rendue statique.
 - **Contrastes** AA vérifiés sur 27 paires texte/fond (≥ 4.5:1 pour le texte courant, la plupart
   ≥ 7:1) ; indicateur de focus noir + halo jaune ; skip-link ; `lang="en"` sur les badges et
   mentions anglaises.
@@ -290,8 +292,15 @@ En local : `PUBLIC_GOATCOUNTER_CODE=mon-skyblog npm run build`.
 `BaseLayout` charge `https://gc.zgo.at/count.js` (attribut `data-goatcounter`) sur chaque page
 publique ; le widget interroge `https://<code>.goatcounter.com/counter/TOTAL.json` pour afficher les
 chiffres. Le code est validé par `^[a-z0-9-]+$` ; en cas d'échec réseau, le libellé affiche
-« indisponible » sans casser la page. GoatCounter met le total en cache **4 h** : le chiffre n'est
-pas instantané.
+« indisponible » et une aide, sans casser la page. GoatCounter met le total en cache **4 h** : le
+chiffre n'est pas instantané.
+
+**Si le compteur affiche « indisponible »** : GoatCounter est sur les listes anti-traceurs
+par défaut d'uBlock Origin / AdGuard (règles EasyPrivacy `||goatcounter.com^$third-party` et
+`||gc.zgo.at^$third-party`). Les pageviews de ces navigateurs ne sont donc pas comptées et le
+widget ne peut pas lire le total. Pour le webmaster : désactiver le bloqueur sur ce site (icône
+du bloqueur → « désactiver pour ce site ») puis recharger. C'est la cause la plus fréquente d'un
+compteur qui semble bloqué à 1 ou vide.
 
 ## Commentaires anonymes (Cloudflare Worker + D1 + Turnstile)
 
@@ -488,7 +497,8 @@ loader. Cette migration est fonctionnellement neutre pour le thème et le CMS.
   `TURNSTILE_SITE_KEY` sont définies.
 - **Compteur** : total GoatCounter mis en cache **4 h** (pas d'instantané). Le script de comptage
   est chargé sur toutes les pages publiques (total site-wide) ; seul le widget de l'accueil affiche
-  le chiffre.
+  le chiffre. Les bloqueurs de publicité (uBlock Origin, AdGuard…) bloquent GoatCounter : le
+  compteur affiche alors « indisponible » et une aide invitant à autoriser `goatcounter.com`.
 - **Contact RGPD** : l'adresse dédiée est **à créer** et à renseigner dans `src/config/site.ts`
   (`contactEmail`). En attendant, la page Confidentialité indique qu'aucune donnée personnelle
   ne doit être publiée sur le site.
@@ -530,7 +540,7 @@ loader. Cette migration est fonctionnellement neutre pour le thème et le CMS.
 **À vérifier côté navigateur** :
 
 - [ ] Recette de validation visuelle manuelle ([docs/PLAN.md](docs/PLAN.md) §8) : responsive,
-      reduced-motion, pause du marquee au clavier, focus, webring, galerie ;
+      reduced-motion, focus, galerie, compteur (dont cas du bloqueur de publicité) ;
 - [ ] Vérification rapide en ligne : `/`, un article, `/livre-d-or/`, `/galerie/`,
       `/confidentialite/`, `/404`, `/admin/`, favicon ;
 - [ ] Relire l'audit npm (état connu ci-dessus) et vérifier qu'aucun commit ne contient de jeton.

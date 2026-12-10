@@ -138,7 +138,7 @@ rejet, avec explication de la cause puis correction (pas d'improvisation) :
 | --- | --- | --- |
 | **Infra OAuth** | Configurée et testée le 25/11/2026 (worker Cloudflare + GitHub App + `base_url`). Maintenance à prévoir : mises à jour du worker, rotation du client secret, vérification de l'installation de l'app sur le seul dépôt | Suivi régulier |
 | **Identité du dépôt et du site** | Fait : dépôt `CointrOH/mon-skyblog`, `repo`/`base_url` renseignés, Page source GitHub Actions, URL `https://cointroh.github.io/mon-skyblog/` | Fait |
-| **Validation navigateur** | Rendu et connexion admin validés par le propriétaire (25/11/2026) ; conserver la recette §8 pour les évolutions — responsive 320–375 px / 800×600 / desktop, reduced-motion, pause du marquee au clavier, focus, webring | Suivi des évolutions |
+| **Validation navigateur** | Rendu et connexion admin validés par le propriétaire (25/11/2026) ; conserver la recette §8 pour les évolutions — responsive 320–375 px / 800×600 / desktop, reduced-motion, focus, galerie, compteur | Suivi des évolutions |
 | **Audit npm** | 7 (prod) / 11 (total) alertes `high` transitives, sans correctif amont dans les versions épinglées ; réévaluer à chaque montée de version de Decap, ne pas forcer de changement majeur | Suivi régulier |
 | **Médias et base de projet** | Réglé pour les pages publiées (réécriture base-aware au rendu via `rehype-base-images.mjs`) ; seuls les aperçus d'images dans l'interface admin restent absolus et peuvent ne pas s'afficher sous une base de projet | Suivi mineur |
 | **Page article et `cover`** | Corrigé : la couverture s'affiche en tête d'article (`coverAlt` / `coverCaption`), en plus des cartes d'accueil | Fait |
@@ -151,19 +151,18 @@ rejet, avec explication de la cause puis correction (pas d'improvisation) :
 Aucun navigateur n'est disponible dans l'environnement de build (Chromium sans bibliothèques
 système). À vérifier à la main sur le site servi (`npm run dev` ou `npm run preview`) :
 
-1. Desktop : bannière dégradée magenta/violet, titre Comic Sans jaune en relief, nav colorée,
-   marquee jaune défilant lentement.
+1. Desktop : bannière dégradée magenta/violet, titre Comic Sans jaune en relief, marquee jaune
+   défilant lentement (menu masqué et contrôle de pause retiré, demandes du propriétaire).
 2. Accueil ≥ 900 px : grille 2 colonnes (articles + sidebar) ; < 900 px : empilement.
 3. 800×600 : site complet, pas de scroll horizontal, marquee visible.
-4. 320–375 px : nav repliée, profil centré, prose lisible, aucun débordement horizontal.
+4. 320–375 px : profil centré, prose lisible, aucun débordement horizontal.
 5. `prefers-reduced-motion` activé : marquee figé et entièrement lisible, plus aucune animation.
-6. Clavier : Tab → skip-link visible ; focus noir/jaune ; Tab jusqu'à « Pause du défilé » puis
-   Espace → le texte s'arrête et le libellé devient « Reprendre le défilé ».
+6. Clavier : Tab → skip-link visible ; focus noir/jaune ; lien « Voir le livre d'or » accessible.
 7. Article : fil d'Ariane, tags, prose (bloc-citation, code, séparateur pointillé), commentaires
    anonymes (formulaire + Turnstile si configuré, placeholder sinon), navigation précédent/suivant,
    lien retour.
-8. Page 404, favicon d'onglet, liens du webring ouverts dans un nouvel onglet (mention
-   « nouvelle fenêtre » pour les lecteurs d'écran).
+8. Page 404, favicon d'onglet, compteur de visites (ou aide affichée si un bloqueur de publicité
+   masque GoatCounter).
 
 ## 9. Références
 

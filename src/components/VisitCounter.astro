@@ -28,14 +28,21 @@ const initialDigits = ['0', '0', '0', '0', '0', '0'];
           visites
         </p>
         <p class="widget__note">
-          Compteur GoatCounter, sans cookie. Le chiffre affiché est mis à jour toutes les 4 h
-          (cache).
+          Compteur GoatCounter, sans cookie. GoatCounter regroupe les chiffres par tranches de 4 h :
+          le total affiché n'est pas instantané.
+        </p>
+        <p class="widget__note" id="visit-counter-hint" hidden>
+          Le compteur n'a pas pu être chargé. Un bloqueur de publicité (uBlock Origin, AdGuard…)
+          masque peut-être GoatCounter, qui figure sur les listes anti-traceurs : autorisez
+          <code>goatcounter.com</code> pour ce site, puis rechargez la page.
         </p>
         <script is:inline define:vars={{ code }}>
           // Récupère le total agrégé GoatCounter et met à jour l'affichage.
-          // En cas d'échec réseau, on affiche « indisponible » sans casser la page.
+          // En cas d'échec réseau (ou de blocage par un bloqueur de publicité),
+          // on affiche « indisponible » et une aide, sans casser la page.
           (() => {
             const valueEl = document.getElementById('visit-counter-value');
+            const hintEl = document.getElementById('visit-counter-hint');
             const counterEl = document.querySelector('.counter');
             const digits = counterEl
               ? Array.from(counterEl.querySelectorAll('.counter__digit'))
@@ -67,6 +74,23 @@ const initialDigits = ['0', '0', '0', '0', '0', '0'];
               }
             };
 
+            const showUnavailable = () => {
+              if (valueEl) valueEl.textContent = 'indisponible';
+              if (hintEl) hintEl.hidden = false;
+              // Pas de faux total « 000000 » : on repasse le gabarit en état
+              // « en attente » avec un tiret.
+              if (counterEl) {
+                counterEl.classList.add('counter--pending');
+                counterEl.textContent = '';
+                digits.length = 0;
+                const span = document.createElement('span');
+                span.className = 'counter__digit';
+                span.textContent = '—';
+                counterEl.appendChild(span);
+                digits.push(span);
+              }
+            };
+
             fetch(`https://${code}.goatcounter.com/counter/TOTAL.json`, {
               credentials: 'omit',
             })
@@ -83,21 +107,7 @@ const initialDigits = ['0', '0', '0', '0', '0', '0'];
                   valueEl.textContent = Number(digitsOnly).toLocaleString('fr-FR');
                 }
               })
-              .catch(() => {
-                if (valueEl) valueEl.textContent = 'indisponible';
-                // Pas de faux total « 000000 » en cas d'échec : on repasse le
-                // gabarit en état « en attente » avec un tiret.
-                if (counterEl) {
-                  counterEl.classList.add('counter--pending');
-                  counterEl.textContent = '';
-                  digits.length = 0;
-                  const span = document.createElement('span');
-                  span.className = 'counter__digit';
-                  span.textContent = '—';
-                  counterEl.appendChild(span);
-                  digits.push(span);
-                }
-              });
+              .catch(showUnavailable);
           })();
         </script>
       </>

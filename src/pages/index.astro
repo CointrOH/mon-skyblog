@@ -4,8 +4,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import VisitCounter from '../components/VisitCounter.astro';
 import Guestbook from '../components/Guestbook.astro';
-import Webring from '../components/Webring.astro';
-import Badges from '../components/Badges.astro';
+// Webring et badges retirés de l'accueil pour le moment (demande du
+// propriétaire) : les composants restent dans le dépôt, il suffit de
+// décommenter ces imports et leurs balises plus bas pour les réafficher.
+// import Webring from '../components/Webring.astro';
+// import Badges from '../components/Badges.astro';
 
 const articles = (await getCollection('blog'))
   .filter((article) => (import.meta.env.PROD ? !article.data.draft : true))
@@ -13,15 +16,14 @@ const articles = (await getCollection('blog'))
 ---
 
 <BaseLayout
-  title="Mon Skyblog"
-  description="Journal rétro d'un webmaster nostalgique : chroniques du web des années 2000, bricolages HTML et souvenirs de 56k."
+  title="L'antre"
+  description="L'antre : un journal où j'écris de temps en temps ce qui me passe par la tête."
 >
-  <h1>Mon Skyblog</h1>
+  <h1 class="sr-only">L'antre</h1>
 
   <p class="home-intro">
-    Bienvenue sur ce journal rétro. Ici, on parle du web d'avant les réseaux sociaux : des pages
-    personnelles, du HTML écrit à la main, des compteurs de visites et des livres d'or. Prends un
-    cookie (virtuel), et n'oublie pas de signer le livre d'or.
+    Hello, ici tu retrouveras différents billets sur différents sujets. Je ne sais pas trop encore
+    quoi raconter ni dans quelle direction nous allons aller, mais on verra bien :)
   </p>
 
   <div class="home-layout">
@@ -62,19 +64,15 @@ const articles = (await getCollection('blog'))
             <rect x="6" y="10" width="4" height="1" fill="#a1004f" />
           </svg>
           <div>
-            <p>
-              Webmaster depuis 2005 : je code à la main dans Notepad, j'écoute du rock et je
-              collectionne les GIF de dragons. Ce blog est mon carnet de bord.
-            </p>
-            <p class="profile__signature">— Le Webmaster, depuis 2005</p>
+            <p>Cointreau : Enfant du Web, nostalgique des années 2000. C'était mieux avant askip</p>
           </div>
         </div>
       </section>
 
       <VisitCounter />
       <Guestbook />
-      <Webring />
-      <Badges />
+      <!-- <Webring /> -->
+      <!-- <Badges /> -->
     </aside>
   </div>
 </BaseLayout>

@@ -3,7 +3,10 @@ import '../styles/skyblog.css';
 import { withBase } from '../utils/base.ts';
 import { goatcounterCode, commentsApi } from '../config/site.ts';
 import Banner from '../components/Banner.astro';
-import Nav from '../components/Nav.astro';
+// Menu principal désactivé pour le moment (demande du propriétaire) :
+// le composant reste dans le dépôt, il suffit de décommenter l'import et
+// la balise <Nav /> plus bas pour le remettre en ligne.
+// import Nav from '../components/Nav.astro';
 import Marquee from '../components/Marquee.astro';
 import Footer from '../components/Footer.astro';
 
@@ -19,7 +22,7 @@ const { title, description } = Astro.props;
 // Code public validé ; vide ou invalide = aucun script, aucun appel externe.
 const goatcounter = /^[a-z0-9-]+$/.test(goatcounterCode) ? goatcounterCode : '';
 
-const siteName = 'Mon Skyblog';
+const siteName = "L'antre";
 const fullTitle = title === siteName ? siteName : `${title} — ${siteName}`;
 
 // Origine du Worker de commentaires, si l'URL publique est valide. Elle seule
@@ -75,7 +78,8 @@ const contentSecurityPolicy = [
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header page">
       <Banner />
-      <Nav />
+      <!-- Menu masqué pour le moment : voir l'import commenté plus haut. -->
+      <!-- <Nav /> -->
       <Marquee />
     </header>
     <main id="contenu" class="page">

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mon Skyblog — thème « Skyblog 1990-2000 »
+   L'antre — thème « Skyblog 1990-2000 »
    Feuille globale unique, importée une seule fois dans BaseLayout.
    Aucune police, image ou ressource distante : tout est système/CSS.
 
@@ -285,63 +285,10 @@ main {
 }
 
 /* 7. Marquee (CSS uniquement) --------------------------------------------- */
-/* Enveloppe du marquee et de son contrôle de pause (WCAG 2.2.2). */
+/* Bandeau défilant purement décoratif : plus de contrôle de pause (demande
+   du propriétaire). Le défilement reste désactivé via prefers-reduced-motion. */
 .marquee-widget {
   margin-top: 0.75rem;
-}
-
-/* Case à cocher de pause : focusable au clavier, masquée visuellement.
-   Volontairement hors du sous-arbre aria-hidden de la piste décorative. */
-.marquee__toggle {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Bouton visible associé (le label du checkbox). */
-.marquee__pause {
-  display: inline-block;
-  margin-bottom: 0.3rem;
-  padding: 0.2rem 0.65rem;
-  background: var(--sk-ink);
-  border: 2px outset #9e9e9e;
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  cursor: pointer;
-}
-
-.marquee__pause:hover {
-  background: var(--sk-magenta);
-}
-
-.marquee__toggle:focus-visible + .marquee__pause {
-  outline: 3px solid #000000 !important;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 6px var(--sk-yellow);
-}
-
-.marquee__pause-label--play {
-  display: none;
-}
-
-.marquee__toggle:checked + .marquee__pause .marquee__pause-label--pause {
-  display: none;
-}
-
-.marquee__toggle:checked + .marquee__pause .marquee__pause-label--play {
-  display: inline;
-}
-
-/* Case cochée = défilement mis en pause. */
-#pause-defilement:checked ~ .marquee .marquee__track {
-  animation-play-state: paused;
 }
 
 .marquee {
@@ -1550,11 +1497,5 @@ main:has(> section.panel) {
 
   .marquee__item {
     white-space: normal;
-  }
-
-  /* Aucun défilement : le contrôle de pause n'a plus d'utilité. */
-  .marquee__toggle,
-  .marquee__pause {
-    display: none;
   }
 }

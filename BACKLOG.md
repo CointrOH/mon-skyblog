@@ -102,6 +102,7 @@ Plus de code et de maintenance (D1, déploiement, rate limit, RGPD). À activer 
 | 25/11/2026 | GoatCounter `skyblog-cointroh` activé et redéployé : `count.js` global, widget accueil, endpoint `TOTAL.json` à 200. |
 | 25/11/2026 | Galerie épurée à la demande du propriétaire : GIF seuls, sans titre/description/texte/bordure, sans contrôle pause/stop ni JavaScript. Non-conformité WCAG 2.2.2 assumée et documentée. |
 | 25/11/2026 | Équipe nommée : **Arthas** (Product Owner), **Thrall** (Développeur), **Jaina** (Artiste / Dev Front). |
+| 10/12/2026 | Retours du propriétaire appliqués : marque « L'antre », tagline et intro remplacées, profil « Cointreau », menu masqué (composant conservé, import commenté), contrôle de pause du marquee retiré, teaser du livre d'or réduit à un lien, webring et badges retirés de l'accueil, billets de démonstration supprimés. Diagnostic compteur : GoatCounter est bloqué par les listes anti-traceurs (EasyPrivacy) — aide ajoutée dans le widget et documentée. |
 
 ## 6. Règles de travail
 
