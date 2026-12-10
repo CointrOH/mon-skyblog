@@ -161,8 +161,9 @@ système). À vérifier à la main sur le site servi (`npm run dev` ou `npm run 
 7. Article : fil d'Ariane, tags, prose (bloc-citation, code, séparateur pointillé), commentaires
    anonymes (formulaire + Turnstile si configuré, placeholder sinon), navigation précédent/suivant,
    lien retour.
-8. Page 404, favicon d'onglet, compteur de visites (ou aide affichée si un bloqueur de publicité
-   masque GoatCounter).
+8. Page 404, favicon d'onglet, compteur de visites « nu » (DA Frutiger Aero, 6 chiffres) et son
+   repli statique `001337` — sans message visible — si un bloqueur de publicité masque GoatCounter
+   (JS désactivé également).
 
 ## 9. Références
 

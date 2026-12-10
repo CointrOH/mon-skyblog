@@ -457,74 +457,262 @@ main {
   color: var(--sk-purple);
 }
 
-/* Compteur de visites réel / état en attente */
+/* Compteur de visites — habillage « Frutiger Aero rétro 2000 » (spec PO).
+   Quatre couches de peinture, de l'arrière vers l'avant :
+     1. .counter__bubble  bulles translucides derrière le verre ;
+     2. .counter          coque bombée en verre (ciel → aqua → lime) ;
+     3. .counter__digits  puits LCD sombre et glossy ;
+     4. .counter__glare   reflet spéculaire blanc en haut.
+   Aucun asset ni police externe : uniquement dégradés et ombres CSS. */
+
+/* Le cadre Skyblog du widget est conservé ; un halo très doux derrière la
+   coque détache le verre du panneau crème sans toucher au cadre lui-même. */
+.widget--counter {
+  background-image: radial-gradient(
+    120% 40% at 50% 78%,
+    rgba(127, 219, 255, 0.18) 0%,
+    rgba(168, 224, 95, 0.08) 58%,
+    transparent 82%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 56%;
+  background-position: 50% 100%;
+}
+
 .counter {
+  /* Palette imposée par la spec (docs/compteur-frutiger-aero.md §1). */
+  --counter-sky: #bfefff;
+  --counter-aqua: #7fdbff;
+  --counter-teal: #2b9fb5;
+  --counter-lime: #a8e05f;
+  --counter-lime-deep: #4fa46b;
+  --counter-edge: #2b8a9a;
+  --counter-ink-deep: #003b46;
+  --counter-well: #041b12;
+  --counter-ink: var(--sk-counter-ink);
+  --counter-glow: rgba(77, 255, 136, 0.6);
+
+  position: relative;
+  isolation: isolate;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 3.45rem;
+  margin: 0;
+  padding: 0.45rem 0.55rem;
+  overflow: hidden;
+  border: 2px solid var(--counter-edge);
+  border-radius: 16px;
+  background:
+    /* traînée de lumière en haut du verre */
+    radial-gradient(
+      82% 62% at 20% -14%,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.3) 26%,
+      transparent 52%
+    ),
+    /* éclat vert-lime au ras du bas */
+    radial-gradient(94% 46% at 50% 106%, var(--counter-lime) 0%, transparent 60%),
+    linear-gradient(
+      180deg,
+      var(--counter-sky) 0%,
+      var(--counter-aqua) 22%,
+      #59c6e2 40%,
+      var(--counter-teal) 56%,
+      #74cd62 76%,
+      var(--counter-lime) 90%,
+      var(--counter-lime-deep) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 2px 5px rgba(255, 255, 255, 0.8),
+    inset 0 -4px 8px rgba(0, 59, 70, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+    0 3px 6px rgba(0, 59, 70, 0.3),
+    0 1px 2px rgba(0, 59, 70, 0.25);
+}
+
+/* Tache spéculaire large de la coque, posée sous les bulles et le puits :
+   elle éclaire le verre sans jamais manger le contraste des chiffres. */
+.counter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      52% 105% at 16% 2%,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.12) 46%,
+      transparent 70%
+    ),
+    radial-gradient(34% 58% at 84% 0%, rgba(255, 255, 255, 0.5) 0%, transparent 62%);
+}
+
+/* Épaisseur du verre : liseré clair au bas de la coque. */
+.counter::after {
+  content: '';
+  position: absolute;
+  inset: auto 8% 2px;
+  z-index: 0;
+  height: 26%;
+  pointer-events: none;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 55%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+}
+
+/* Bulles derrière le verre, remontant lentement. */
+.counter__bubble {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    /* point spéculaire de la bulle */
+    radial-gradient(
+      circle at 32% 26%,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.35) 16%,
+      transparent 40%
+    ),
+    /* cerne clair, cœur translucide */
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 46%,
+      rgba(255, 255, 255, 0.68) 68%,
+      rgba(255, 255, 255, 0.12) 80%,
+      transparent 88%
+    );
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.85);
+  animation: counter-bubble-drift 15s ease-in-out infinite;
+}
+
+.counter__bubble--1 {
+  top: 15%;
+  left: 6%;
+  width: 11px;
+  height: 11px;
+  animation-duration: 16s;
+}
+
+.counter__bubble--2 {
+  top: 52%;
+  right: 7%;
+  width: 7px;
+  height: 7px;
+  animation-duration: 12s;
+  animation-delay: -4s;
+}
+
+.counter__bubble--3 {
+  bottom: 14%;
+  left: 21%;
+  width: 5px;
+  height: 5px;
+  animation-duration: 19s;
+  animation-delay: -7s;
+}
+
+/* Puits LCD : sombre, brillant en haut, liseré clair, chiffres vert fluo. */
+.counter__digits {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
   justify-content: center;
   gap: 3px;
-  margin: 0 0 0.5rem;
-  padding: 0.45rem;
-  background: var(--sk-counter-bg);
-  border: 3px inset #555555;
+  max-width: 100%;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid var(--counter-ink-deep);
+  border-radius: 10px;
+  background:
+    /* fines lignes d'écran, très discrètes */
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px),
+    radial-gradient(130% 170% at 50% -45%, rgba(77, 255, 136, 0.16) 0%, transparent 62%),
+    linear-gradient(180deg, #0e3f2c 0%, #052a1c 32%, var(--counter-well) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 3px 8px rgba(0, 0, 0, 0.75),
+    inset 0 -1px 2px rgba(77, 255, 136, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .counter__digit {
+  flex: 0 1 auto;
   min-width: 1.55rem;
-  padding: 0.1rem 0.15rem;
-  background: linear-gradient(180deg, #123d1f 0%, #04120a 100%);
-  border: 1px solid #1f6b36;
-  color: var(--sk-counter-ink);
+  color: var(--counter-ink);
   font-family: var(--font-mono);
   font-size: 1.45rem;
   font-weight: bold;
   line-height: 1.2;
   text-align: center;
+  text-shadow:
+    0 0 6px var(--counter-glow),
+    0 0 1px rgba(255, 255, 255, 0.5);
+  animation: counter-digit-glow 7s ease-in-out infinite;
 }
 
-.counter__label {
-  margin: 0;
-  color: var(--sk-ink-soft);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  text-align: center;
+/* Reflet spéculaire : bande blanche du haut (opacité ≤ 0,45), dérive lente.
+   Sa hauteur s'arrête au ras des chiffres pour ne pas nuire à la lecture. */
+.counter__glare {
+  position: absolute;
+  top: 0;
+  left: -6%;
+  z-index: 2;
+  width: 112%;
+  height: 1.05rem;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.45) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0.42;
+  animation: counter-glare-drift 10s ease-in-out infinite;
 }
 
-.counter__label strong {
-  color: var(--sk-magenta);
+@keyframes counter-bubble-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2px, -5px, 0) scale(1.06);
+  }
 }
 
-/* État « en attente » du compteur réel : même cadre noir, aucun faux chiffre.
-   Les digits restent du gabarit digital mais passent en gris, sans total inventé.
-   Repli `.counter > .counter__digit:only-child` : le composant actuel n'affiche
-   qu'un tiret tant que GoatCounter n'est pas configuré. */
-.counter--pending {
-  background: var(--sk-counter-bg);
-  border: 3px inset #555555;
+@keyframes counter-glare-drift {
+  0%,
+  100% {
+    transform: translateX(-1.5%);
+  }
+  50% {
+    transform: translateX(1.5%);
+  }
 }
 
-.counter--pending .counter__digit,
-.counter > .counter__digit:only-child {
-  background: linear-gradient(180deg, #2a2a2a 0%, #111111 100%);
-  border-color: #4d4d4d;
-  color: #c7c7c7;
-}
-
-/* Note d'explication (cache GoatCounter, indisponibilité, activation).
-   `.counter__label + .widget__note` couvre le composant actuel, qui réutilise
-   la note générique du widget au lieu de `.counter__note`. */
-.counter__note,
-.counter__label + .widget__note {
-  margin: 0.35rem 0 0;
-  color: var(--sk-muted);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  line-height: 1.5;
-  text-align: center;
-}
-
-.counter__note a,
-.counter__label + .widget__note a {
-  color: var(--sk-link);
+@keyframes counter-digit-glow {
+  0%,
+  100% {
+    text-shadow:
+      0 0 5px var(--counter-glow),
+      0 0 1px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    text-shadow:
+      0 0 9px var(--counter-glow),
+      0 0 2px rgba(255, 255, 255, 0.65);
+  }
 }
 
 /* Livre d'or de démonstration */
@@ -1444,14 +1632,27 @@ main:has(> section.panel) {
     font-size: 0.8rem;
   }
 
+  /* Compteur Frutiger Aero : capsule et puits resserrés, 6 chiffres sur une
+     seule ligne et aucun défilement horizontal dès 320 px. */
   .counter {
+    height: 3.15rem;
+    padding: 0.35rem 0.4rem;
+    border-radius: 13px;
+  }
+
+  .counter__digits {
     gap: 2px;
-    padding: 0.35rem;
+    padding: 0.18rem 0.3rem;
+    border-radius: 8px;
   }
 
   .counter__digit {
     min-width: 1.3rem;
     font-size: 1.2rem;
+  }
+
+  .counter__glare {
+    height: 0.95rem;
   }
 
   /* Formulaire : marges internes réduites, bouton pleine largeur. */
@@ -1497,5 +1698,31 @@ main:has(> section.panel) {
 
   .marquee__item {
     white-space: normal;
+  }
+
+  /* Compteur Frutiger Aero figé : bulles, reflet et halo des chiffres restent
+     visibles statiquement (aucun mouvement, rendu complet conservé). */
+  .counter__bubble,
+  .counter__glare,
+  .counter__digit {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Couleurs forcées : la coque et le puits gardent un contour lisible. */
+@media (forced-colors: active) {
+  .counter {
+    border: 2px solid CanvasText;
+  }
+
+  .counter__digits {
+    border: 1px solid CanvasText;
+  }
+
+  .counter__bubble,
+  .counter__glare {
+    display: none;
   }
 }

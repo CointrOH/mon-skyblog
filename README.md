@@ -27,9 +27,12 @@ déployable sur GitHub Pages, et une administration auto-hébergée en `/admin/`
   configurées, le site affiche un placeholder « commentaires en cours d'activation » sans
   formulaire, script Turnstile ni requête.
 - **Compteur GoatCounter** réel (sans cookie) : site `skyblog-cointroh`, comptage sur toutes
-  les pages publiques, affichage sur l'accueil, total mis en cache 4 h. GoatCounter figure sur
-  les listes anti-traceurs (EasyPrivacy) : un bloqueur de publicité peut masquer le compteur, le
-  widget affiche alors une aide explicite.
+  les pages publiques, affichage sur l'accueil (compteur « nu » : 6 chiffres, aucun libellé ni
+  note), total mis en cache 4 h. GoatCounter figure sur les listes anti-traceurs (EasyPrivacy) :
+  si un bloqueur de publicité ou le réseau empêche la lecture du total, le widget affiche un
+  **repli statique `001337`** (chiffre non actualisé), sans message d'erreur. Habillage **Frutiger
+  Aero rétro 2000** (verre glossy, dégradés aqua/vert, reflets, bulles) — voir
+  [`docs/compteur-frutiger-aero.md`](docs/compteur-frutiger-aero.md).
 - **Page `/confidentialite/`** : données traitées, finalités et bases légales, sous-traitants,
   durées, droits RGPD, cookies.
 - **Thème rétro accessible** : polices 100 % système, motifs CSS, cadres biseautés, bannière
@@ -124,7 +127,7 @@ src/
 │   ├── Marquee.astro          # Bandeau défilant CSS (sans contrôle de pause)
 │   ├── Nav.astro              # Navigation principale (masquée pour le moment, import commenté)
 │   ├── PostCard.astro         # Carte d'article (liste d'accueil)
-│   ├── VisitCounter.astro     # Compteur GoatCounter (repli + aide si bloqué)
+│   ├── VisitCounter.astro     # Compteur GoatCounter nu, DA Frutiger Aero (repli statique 001337)
 │   └── Webring.astro          # Webring (hors affichage pour le moment)
 ├── config/
 │   └── site.ts                # Configuration publique : GoatCounter, contact RGPD, API commentaires
@@ -251,7 +254,7 @@ D-01 à D-09 de `BACKLOG.md`). Voici la liste exhaustive des scripts et requête
 
 | Origine | Chargée sur | Rôle | Repli sans JS / sans réseau |
 | --- | --- | --- | --- |
-| `https://gc.zgo.at`, `https://*.goatcounter.com` | toutes les pages publiques (script) ; widget sur l'accueil | mesure d'audience sans cookie | « — » puis « indisponible » |
+| `https://gc.zgo.at`, `https://*.goatcounter.com` | toutes les pages publiques (script) ; widget sur l'accueil | mesure d'audience sans cookie | repli statique `001337` (aucun message visible) |
 | `https://challenges.cloudflare.com` | pages avec commentaires activés (script + iframe Turnstile) | vérification anti-robots | statut d'erreur explicite, pas de publication |
 | Origine `COMMENTS_API` (Worker Cloudflare) | pages avec commentaires activés (`GET`/`POST /comments`) | lecture et publication des messages (D1) | « Commentaires indisponibles pour le moment. » |
 | Images `https:` externes | `/galerie/`, si `externalUrl` est utilisé | GIF optionnels | lien direct « Ouvrir le GIF » |
@@ -271,15 +274,19 @@ D-01 à D-09 de `BACKLOG.md`). Voici la liste exhaustive des scripts et requête
 
 Le compteur [GoatCounter](https://www.goatcounter.com) (gratuit, sans cookie, hébergé en UE — D-04)
 est un vrai compteur : le script `count.js` est chargé sur **toutes les pages publiques** par
-`BaseLayout.astro`, et le widget de la sidebar d'accueil affiche le total. Tant que le site n'est
-pas configuré, il affiche « — » et « activation en cours » : aucun script externe n'est chargé.
+`BaseLayout.astro`, et le widget de la sidebar d'accueil affiche le total sur 6 chiffres (compteur
+« nu » : aucun libellé ni note sous les chiffres). Son habillage **rétro 2000 Frutiger Aero**
+(capsule de verre glossy, dégradés aqua/vert, reflets, bulles, puits LCD) est spécifié avec son
+contrat DOM dans [`docs/compteur-frutiger-aero.md`](docs/compteur-frutiger-aero.md). Tant que le
+site n'est pas configuré, le widget affiche le **repli statique `001337`** : aucun script ni requête
+externe n'est émis.
 
 **Mise en service (une seule fois)** :
 
 1. Créer un site sur <https://www.goatcounter.com> (choisir un code, par exemple `mon-skyblog`) ;
 2. Dans les réglages du site GoatCounter, **activer « Allow adding visitor counts on your website »**
-   (sans cette option, l'endpoint `/counter/TOTAL.json` reste fermé et le widget affiche
-   « indisponible ») ;
+   (sans cette option, l'endpoint `/counter/TOTAL.json` reste fermé et le widget reste sur le
+   repli statique `001337`) ;
 3. Toujours dans les réglages, **désactiver les collectes optionnelles** (navigateur, taille
    d'écran, localisation) : seules les pages vues et les totaux agrégés sont conservés ;
 4. Dans GitHub : **Settings → Secrets and variables → Actions → Variables**, ajouter
@@ -291,16 +298,19 @@ En local : `PUBLIC_GOATCOUNTER_CODE=mon-skyblog npm run build`.
 
 `BaseLayout` charge `https://gc.zgo.at/count.js` (attribut `data-goatcounter`) sur chaque page
 publique ; le widget interroge `https://<code>.goatcounter.com/counter/TOTAL.json` pour afficher les
-chiffres. Le code est validé par `^[a-z0-9-]+$` ; en cas d'échec réseau, le libellé affiche
-« indisponible » et une aide, sans casser la page. GoatCounter met le total en cache **4 h** : le
-chiffre n'est pas instantané.
+chiffres. Le code est validé par `^[a-z0-9-]+$`. Le HTML rendu affiche déjà `001337` : si la requête
+réussit, les chiffres sont remplacés par le total réel zéro-paddé (6 chiffres minimum) et
+`data-state` passe à `actual` ; sinon (bloqueur, hors-ligne, HTTP en erreur, réponse inattendue,
+JS désactivé) le widget **reste sur `001337`**, sans aucun message d'erreur affiché. GoatCounter met
+le total en cache **4 h** : le chiffre n'est pas instantané.
 
-**Si le compteur affiche « indisponible »** : GoatCounter est sur les listes anti-traceurs
-par défaut d'uBlock Origin / AdGuard (règles EasyPrivacy `||goatcounter.com^$third-party` et
-`||gc.zgo.at^$third-party`). Les pageviews de ces navigateurs ne sont donc pas comptées et le
-widget ne peut pas lire le total. Pour le webmaster : désactiver le bloqueur sur ce site (icône
-du bloqueur → « désactiver pour ce site ») puis recharger. C'est la cause la plus fréquente d'un
-compteur qui semble bloqué à 1 ou vide.
+**Si le compteur affiche `001337`** : ce n'est pas une erreur, c'est le repli statique assumé.
+GoatCounter est sur les listes anti-traceurs par défaut d'uBlock Origin / AdGuard (règles
+EasyPrivacy `||goatcounter.com^$third-party` et `||gc.zgo.at^$third-party`) : les pageviews de ces
+navigateurs ne sont donc pas comptées et le widget ne peut pas lire le total. Pour afficher le
+total réel, le webmaster peut désactiver le bloqueur sur ce site (icône du bloqueur → « désactiver
+pour ce site ») puis recharger. C'est la cause la plus fréquente d'un compteur qui semble bloqué à
+1 ou vide.
 
 ## Commentaires anonymes (Cloudflare Worker + D1 + Turnstile)
 
@@ -497,8 +507,9 @@ loader. Cette migration est fonctionnellement neutre pour le thème et le CMS.
   `TURNSTILE_SITE_KEY` sont définies.
 - **Compteur** : total GoatCounter mis en cache **4 h** (pas d'instantané). Le script de comptage
   est chargé sur toutes les pages publiques (total site-wide) ; seul le widget de l'accueil affiche
-  le chiffre. Les bloqueurs de publicité (uBlock Origin, AdGuard…) bloquent GoatCounter : le
-  compteur affiche alors « indisponible » et une aide invitant à autoriser `goatcounter.com`.
+  le chiffre, « nu » (sans libellé ni note). Les bloqueurs de publicité (uBlock Origin, AdGuard…)
+  bloquent GoatCounter : le widget affiche alors le repli statique `001337`, sans message visible,
+  et la pageview n'est pas comptée. Contrat DOM et DA : `docs/compteur-frutiger-aero.md`.
 - **Contact RGPD** : l'adresse dédiée est **à créer** et à renseigner dans `src/config/site.ts`
   (`contactEmail`). En attendant, la page Confidentialité indique qu'aucune donnée personnelle
   ne doit être publiée sur le site.
@@ -551,6 +562,9 @@ loader. Cette migration est fonctionnellement neutre pour le thème et le CMS.
   commits, revues/rejets, état final, risques et actions humaines restantes.
 - [`docs/decap-oauth.md`](docs/decap-oauth.md) — OAuth Decap CMS en production (options, procédure
   worker + GitHub App/OAuth App, checklist sécurité, tests, limitations).
+- [`docs/compteur-frutiger-aero.md`](docs/compteur-frutiger-aero.md) — compteur « Visiteurs » :
+  intention DA rétro 2000 Frutiger Aero, contrat DOM, repli statique `001337`, critères
+  d'acceptation et revue finale du PO.
 
 ## Crédits
 

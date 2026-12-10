@@ -103,6 +103,7 @@ Plus de code et de maintenance (D1, déploiement, rate limit, RGPD). À activer 
 | 25/11/2026 | Galerie épurée à la demande du propriétaire : GIF seuls, sans titre/description/texte/bordure, sans contrôle pause/stop ni JavaScript. Non-conformité WCAG 2.2.2 assumée et documentée. |
 | 25/11/2026 | Équipe nommée : **Arthas** (Product Owner), **Thrall** (Développeur), **Jaina** (Artiste / Dev Front). |
 | 10/12/2026 | Retours du propriétaire appliqués : marque « L'antre », tagline et intro remplacées, profil « Cointreau », menu masqué (composant conservé, import commenté), contrôle de pause du marquee retiré, teaser du livre d'or réduit à un lien, webring et badges retirés de l'accueil, billets de démonstration supprimés. Diagnostic compteur : GoatCounter est bloqué par les listes anti-traceurs (EasyPrivacy) — aide ajoutée dans le widget et documentée. |
+| 10/12/2026 | Compteur « Visiteurs » refondu par l'équipe (Arthas/Thrall/Jaina) : compteur « nu » (plus aucun libellé ni note sous les chiffres), repli statique `001337` non actualisé quand GoatCounter est bloqué (bloqueur de pub, hors-ligne, JS désactivé) sans message visible, habillage rétro 2000 Frutiger Aero (verre glossy, dégradés aqua/vert, reflets, bulles). Spec, contrat DOM et revue PO dans `docs/compteur-frutiger-aero.md`. |
 
 ## 6. Règles de travail
 
